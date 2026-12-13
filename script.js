@@ -78,22 +78,30 @@ document.getElementById('confirm-whatsapp').addEventListener('click', () => {
     alert('Escolha pelo menos 1 ingresso para continuar.');
     return;
   }
-  const phone = '5585986882730'; // Altere aqui se o WhatsApp de atendimento for outro.
-  const message = [
-    'Olá! Quero confirmar minha compra para a MARRA — 2ª EDIÇÃO.',
-    '',
-    `Nome completo: ${name}`,
-    `Idade: ${age} anos`,
-    `Ingressos masculinos: ${quantities.male}`,
-    `Ingressos femininos: ${quantities.female}`,
-    `Quantidade total: ${totalTickets()}`,
-    `Valor total: ${brl(totalPrice())}`,
-    '',
-    'Vou anexar o comprovante do Pix nesta conversa.',
-    'Chave Pix utilizada: 85986882730',
-    '',
-    'Estou ciente de que a confirmação é manual, após a conferência do pagamento.'
-  ].join('\n');
+  const phone = '5585986882730';   
+const ticketDetails = [];
+
+if (quantities.male > 0) {
+  ticketDetails.push(`${quantities.male} masculino${quantities.male > 1 ? 's' : ''}`);
+}
+
+if (quantities.female > 0) {
+  ticketDetails.push(`${quantities.female} feminino${quantities.female > 1 ? 's' : ''}`);
+}
+
+const message = [
+  'Olá! Quero confirmar minha compra para a MARRA — 2ª EDIÇÃO.',
+  '',
+  `Nome: ${name}`,
+  `Idade: ${age} anos`,
+  `Ingressos: ${ticketDetails.join(' e ')}`,
+  `Total: ${brl(totalPrice())}`,
+  '',
+  'Vou anexar o comprovante do Pix nesta conversa.',
+  '',
+  'Estou ciente de que a confirmação é manual após a conferência do pagamento.'
+].join('\n');
+
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 renderOrder();
