@@ -1,4 +1,4 @@
-const prices = { male: 70, female: 60 };
+const prices = { male: 50, female: 45 };
 const quantities = { male: 0, female: 0 };
 const brl = value => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const totalTickets = () => quantities.male + quantities.female;
